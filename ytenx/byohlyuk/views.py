@@ -14,11 +14,8 @@ def byoh_lyuk(request, name):
     name = 'miuk_lyuk'
   
   path = 'byohlyuk/' + name + '.html'
-  # Pages whose assets live in the repo only, not on the static CDN.
-  local_static = {'IPA_Charts'}
-  context = {'STATIC_URL': '/static/'} if name in local_static else {}
   try:
-    return render(request, path, context)
+    return render(request, path)
   except:
     raise Http404()
 

@@ -12,4 +12,5 @@ mt.txt
 ytenx/sync
 ytenx/static/audio
 ytenx/static/files
+!ytenx/static/files/IPA_Charts
 ytenx/static/img

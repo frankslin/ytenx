@@ -20,6 +20,8 @@ urlpatterns = [
   re_path(r'^sriek$', kiemx_sriek, name='kiemx_sriek'),
   # Served by the app in every environment, since STATIC_URL may point at a CDN without this file.
   re_path(r'^(?P<path>rare-font\.css)$', serve, {'document_root': os.path.join(settings.BASE_DIR, 'ytenx', 'static', 'css')}, name='rare_font_css'),
+  # Ruffle loads SWFs with fetch(), and the static CDN sends no CORS headers, so the IPA chart files are served same-origin.
+  re_path(r'^static/files/IPA_Charts/(?P<path>.+)$', serve, {'document_root': os.path.join(settings.BASE_DIR, 'ytenx', 'static', 'files', 'IPA_Charts')}, name='ipa_charts_file'),
 ]
 
 urlpatterns += staticfiles_urlpatterns()
